@@ -83,6 +83,44 @@ written, and elapsed time. For the sample data:
 ```
 INFO: Run complete: {'rows_read': 11, 'duplicates_removed': 1, 'rows_rejected': 2, 'rows_written': 4, 'elapsed_seconds': 0.02, 'output_path': 'output/penguin_summary.csv'}
 ```
+## Extra credit
+
+### Published image on GitHub Container Registry (version tag `v1.0`)
+
+The image is public at `ghcr.io/danielduong8/penguin-etl:v1.0`. It runs without
+a build or login, and the sample data is included in the image:
+
+```bash
+docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/danielduong8/penguin-etl:v1.0
+```
+
+The result is saved on the host at `output/penguin_summary.csv`. To run the tests
+from the published image:
+
+```bash
+docker run --rm ghcr.io/danielduong8/penguin-etl:v1.0 python -m pytest -q
+```
+
+### Cloud execution on AWS EC2
+
+I ran the published image on an EC2 instance (Amazon Linux 2023, `t3.micro`,
+us-east-1, instance `i-07e4068783c321de8`) on 2026-12-01 using only the command
+above, then terminated the instance. The run read 11 rows, rejected 2, removed 1
+duplicate, wrote 4 summary rows, saved `output/penguin_summary.csv`, and all 7
+tests passed.
+
+![EC2 run: pipeline output, saved file and passing tests](evidence/ec2-run.png)
+
+![EC2 instance running](evidence/ec2-instance.png)
+
+### Run metrics
+
+Every run logs records read, duplicates removed, records rejected, rows written
+and elapsed time (see the "Run metrics" section above). The EC2 run logged:
+
+```
+INFO: Run complete: {'rows_read': 11, 'duplicates_removed': 1, 'rows_rejected': 2, 'rows_written': 4, 'elapsed_seconds': 0.014, 'output_path': 'output/penguin_summary.csv'}
+```
 
 ## Project layout
 
